@@ -1,0 +1,414 @@
+/* ============================================================
+   GLOBAL RESET
+============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* ===== BACKGROUND COLORS ===== */
+  --bg-main: #F6F7F4;        /* putih–hijau sangat lembut */
+  --bg-panel: #FFFFFF;       /* header / panel */
+  --bg-sidebar: #E7EBE4;     /* sidebar sage green muda */
+  --bg-card: #FFFFFF;        /* card & info panel */
+
+  /* ===== BORDER ===== */
+  --border-soft: #C9D1C5;    /* hijau-keabu lembut */
+  --border-mid: #B9C2B5;     /* sedikit lebih gelap */
+
+  /* ===== TEXT COLORS ===== */
+  --text-main: #2F3A2E;      /* hijau gelap natural (tidak terlalu hitam) */
+  --text-muted: #6C7A6A;     /* abu-hijau lembut */
+
+  /* ===== ACCENT COLORS ===== */
+  --accent-blue: #3A5F41;        /* hijau forest (accent utama) */
+  --accent-blue-light: #4F7B55;  /* hover yang lebih terang */
+  --accent-teal: #71836A;        /* olive-teal natural */
+  --accent-gold: #A68B5B;        /* gold-brown earthy */
+}
+
+body, button, input, textarea, select {
+  font-family: "Inter", sans-serif !important;
+}
+
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+/* ============================================================
+   TOP HEADER
+============================================================ */
+.app-header {
+  width: 100%;
+  height: 60px;
+  background: var(--bg-panel);
+  color: var(--text-main);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.35);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3000;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.header-right {
+  display: flex;
+  gap: 12px;
+}
+
+.header-btn {
+  background: var(--accent-blue);
+  border: none;
+  color: #ffffff;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.header-btn:hover {
+  background: var(--accent-blue-light);
+}
+
+/* ============================================================
+   MAIN LAYOUT (3 kolom)
+============================================================ */
+#app {
+  display: grid;
+  grid-template-columns: 210px 1fr 340px;
+  width: 100vw;
+  height: calc(100vh - 60px);
+  margin-top: 60px;
+  overflow: hidden;
+}
+
+/* ============================================================
+   LEFT SIDEBAR | LAYERS
+============================================================ */
+#sidebar-left {
+  background: var(--bg-sidebar);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* === HEADER FIXED === */
+.sidebar-header-fixed {
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-blue-light);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  background: var(--bg-panel);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+  border-bottom: 1px solid var(--border-mid);
+}
+
+/* === AREA SCROLL === */
+.sidebar-scroll {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 12px 15px;
+  padding-bottom: 45px;
+}
+
+#sidebar-left label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 2px 0;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+#sidebar-left input[type="checkbox"] {
+  accent-color: var(--accent-blue-light);
+}
+
+#sidebar-left h6 {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   COLLAPSIBLE
+============================================================ */
+.collapsible {
+  margin-bottom: 10px;
+}
+
+.collapsible-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 5px 2px;
+  border-radius: 4px;
+  user-select: none;
+  color: var(--text-main);
+}
+
+.collapsible-header:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.collapsible-header .icon {
+  width: 14px;
+  font-size: 12px;
+  transition: 0.25s;
+}
+
+.content-collapsible {
+  display: none;
+  margin-left: 18px;
+  margin-top: 4px;
+}
+
+.content-collapsible.open {
+  display: block;
+}
+
+/* ============================================================
+   MAP AREA
+============================================================ */
+#map-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+#mapdiv {
+  position: absolute;
+  inset: 0;
+}
+
+/* ============================================================
+   LEGENDA
+============================================================ */
+.legend {
+  padding: 6px 6px;
+  background: var(--bg-sidebar); 
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+
+  font-family: "Poppins", sans-serif !important;
+  font-size: 11px !important; 
+  color: var(--text-main) !important; 
+  line-height: 1.25;
+}
+
+/* Judul dalam legend */
+.legend p {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  margin: 4px 0 3px !important;
+}
+
+/* Nama item legend */
+.legend span {
+  font-size: 11px !important;
+}
+
+
+
+#legenddiv,
+#layerControl {
+  position: absolute;
+  z-index: 999;
+  /* biar nongol di atas peta */
+}
+
+div.legend.leaflet-control br {
+  clear: both;
+}
+
+/* ============================================================
+   RIGHT SIDEBAR | INFROMASI 
+============================================================ */
+#sidebar-right {
+  background: var(--bg-sidebar);    /* beige terang */
+  backdrop-filter: blur(6px);
+  border-left: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  overflow-y: hidden;
+  gap: 4px;
+  animation: fadeIn 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  padding-top: 6px !important; 
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-bottom: 16px;
+}
+
+.sidebar-group {
+  display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px !important;
+    height: auto;
+}
+
+#sidebar-right .header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* background: #FFFFFF;                     */
+  /* border: 1px solid var(--border-soft);      */
+  
+  padding: 4px 10px;                       
+ margin-bottom: 2px !important;
+ margin-top: 5px;
+
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: center;
+
+  width: 100%;                       
+}
+
+
+#infoContent {
+  background: #FFFFFF; 
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  border-radius: 10px;
+  overflow-y: auto;
+  margin: 0;
+  margin-bottom: 4px !important;
+  padding: 10px 12px;   /* vertical 18px, horizontal 20px */
+}
+
+#infoContent > *:last-child {
+  margin-bottom: 0 !important; /* hilangkan extra space bawaan elemen terakhir */
+}
+
+#infoContent table {
+  font-size: 11px;
+  color: var(--text-main);
+  border-collapse: collapse;
+  margin: 0; /* ini penting */
+}
+
+#infoContent tr {
+  margin: 0;
+}
+
+#infoContent td {
+  padding: 4px 6px;
+  font-size: 11px;
+  margin: 0;
+}
+
+
+#sidebar-right .header span {
+  font-size: 13px; /* biar judul ga ikut kecil */
+}
+
+.placeholder {
+  font-size: 12.5px;
+  opacity: 0.65;
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* ============================================================
+   CHART PANEL
+============================================================ */
+#chartPanel {
+  background: #FFFFFF;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  display: none;
+  padding: 8px 10px 10px 8px;     /*atas kanan bawah krir*/
+  margin-top: 5px !important;
+  height: auto;           
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#subsidenceChart {
+  width: 100% !important;
+  height: 250px !important; 
+}
+/* ============================================================
+   REMOVE DEFAULT LEAFLET LAYER CONTROL
+============================================================ */
+.leaflet-control-layers,
+.leaflet-control-layers-tree {
+  display: none !important;
+}
+
+/* ============================================================
+   SCROLLBAR
+============================================================ */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+}
+
+/* ============================================================
+   ANIMATION
+============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* FIX FONT AWESOME ICONS */
+i[class^="fa-"], i[class*=" fa-"] {
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 900 !important;
+}
+
+.fa-regular {
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 400 !important;
+}
+
+.fa-solid {
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 900 !important;
+}
+
+.leaflet-container {
+  cursor: default !important;
+}

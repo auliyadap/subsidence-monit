@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analitik Penurunan Tanah</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/analytics.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+  <div class="sidebar-title">UTAMA</div>
+  <a href="/admin/pages/dashboard.html">Dashboard</a>
+  <a href="/admin/pages/map-monit.html">Peta Monitoring</a>
+  <a class="active" href="/admin/pages/analytics.html">Analitik</a>
+
+  <div class="sidebar-title">PENGATURAN</div>
+      <a href="/admin/pages/users.html">Manajemen User</a>
+
+        <a href="/admin/pages/login.html" class="logout-btn">
+    <i class="fa-solid fa-right-from-bracket"></i> Logout
+  </a>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<div class="content">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Analitik Penurunan Tanah Jakarta</h1>
+    <div class="date">Dashboard / Analitik</div>
+  </div>
+
+  <!-- ================= TREND CHART ================= -->
+  <div class="row-2">
+
+    <!-- Velocity -->
+    <section class="box">
+      <h2>Tren Velocity Tahunan (cm/tahun)</h2>
+      <canvas id="velocityChart"></canvas>
+    </section>
+
+    <!-- Cumulative -->
+    <section class="box">
+      <h2>Velocity–Displacement Kumulatif InSAR</h2>
+      <canvas id="scatterVelCum"></canvas>
+    </section>
+
+    <!-- Histogram -->
+    <section class="box full">
+      <h2>Distribusi Velocity Titik (cm/tahun)</h2>
+
+      <div class="dist-row">
+
+        <div class="dist-chart">
+          <canvas id="histVelocityChart"></canvas>
+        </div>
+
+        <!-- OPTIONAL: statistik tambahan (belum diisi JS) -->
+<div class="dist-stats">
+  <h3>Ringkasan Statistik</h3>
+  
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-label">Mean</span>
+      <span class="stat-value" id="velMean">-</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Median</span>
+      <span class="stat-value" id="velMedian">-</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Std. Deviasi</span>
+      <span class="stat-value" id="velStd">-</span>
+    </div>
+    <div class="stat-card accent-min">
+      <span class="stat-label">Minimum</span>
+      <span class="stat-value" id="velMin">-</span>
+    </div>
+    <div class="stat-card accent-max">
+      <span class="stat-label">Maksimum</span>
+      <span class="stat-value" id="velMax">-</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Total Titik</span>
+      <span class="stat-value" id="velCount">-</span>
+    </div>
+  </div>
+
+  <div class="stat-footer">
+    <p>* Statistik dihitung dari velocity titik (bukan per tahun)</p>
+  </div>
+</div>
+
+
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ================= JS ================= -->
+<script src="../js/api.js"></script>
+<script src="../js/analytics-stats.js"></script>
+
+</body>
+</html>

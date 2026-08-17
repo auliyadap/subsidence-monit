@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGIS Land Subsidence</title>
+
+  <!-- ===== CUSTOM STYLE ===== -->
+  <link rel="stylesheet" href="css/css.css" />
+
+  <!-- ===== FONTS ===== -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <!-- ===== LEAFLET CORE ===== -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- ===== LEAFLET PLUGINS ===== -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-control-layers-tree/L.Control.Layers.Tree.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.css" />
+  <link rel="stylesheet" href="https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/leaflet.fullscreen.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol/dist/L.Control.Locate.min.css" />
+  <link rel="stylesheet" href="https://balladaniel.github.io/leaflet-dataclassification/leaflet-dataclassification.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol/dist/L.Control.Locate.min.js"></script>
+  <script src="https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/Leaflet.fullscreen.min.js"></script>
+  <script src="https://unpkg.com/leaflet-control-layers-tree/L.Control.Layers.Tree.js"></script>
+  <script src="https://balladaniel.github.io/leaflet-dataclassification/leaflet-dataclassification.js"></script>
+  <script src="https://unpkg.com/georaster"></script>
+  <script src="https://unpkg.com/georaster-layer-for-leaflet/dist/georaster-layer-for-leaflet.min.js"></script>
+  <script src="https://unpkg.com/geoblaze"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <div class="header-left">
+      <h1 class="app-title">Jakarta Land Subsidence Monitoring</h1>
+    </div>
+
+    <div class="header-right">
+      <button id="btnAbout" class="header-btn"><i class="fa-regular fa-circle-info"></i></button>
+      <button id="btnLogin" class="header-btn"><i class="fa-regular fa-user"></i></button>
+    </div>
+  </header>
+
+  <div id="app">
+
+    <!-- ================= LEFT SIDEBAR ================= -->
+    <aside id="sidebar-left">
+      <div class="sidebar-header-fixed">
+        <i class="fa fa-layer-group"></i> Layers
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- ===== Batas Administrasi ===== -->
+        <div class="collapsible">
+          <div class="collapsible-header" onclick="toggleDropdown(this)">
+            <span class="icon"><i class="fa-solid fa-angles-right"></i></span>
+            <h6>Batas Administrasi</h6>
+          </div>
+          <div class="content-collapsible">
+            <label><input type="checkbox" id="chkAdminKota" checked> Batas Administrasi Kota/Kabupaten</label>
+            <label><input type="checkbox" id="chkAdminKec"> Batas Administrasi Kecamatan</label>
+            <label><input type="checkbox" id="chkAdminKel"> Batas Administrasi Kelurahan</label>
+          </div>
+        </div>
+
+        <!-- ===== Analisis InSAR ===== -->
+        <div class="collapsible">
+          <div class="collapsible-header" onclick="toggleDropdown(this)">
+            <span class="icon"><i class="fa-solid fa-angles-right"></i></span>
+            <h6>Analisis InSAR</h6>
+          </div>
+          <div class="content-collapsible">
+            <label><input type="checkbox" id="chkInSAR"> InSAR 2018–2025</label>
+            <label><input type="checkbox" id="chkInSAR2018"> Tahun 2018</label>
+            <label><input type="checkbox" id="chkInSAR2019"> Tahun 2019</label>
+            <label><input type="checkbox" id="chkInSAR2020"> Tahun 2020</label>
+            <label><input type="checkbox" id="chkInSAR2021"> Tahun 2021</label>
+            <label><input type="checkbox" id="chkInSAR2022"> Tahun 2022</label>
+            <label><input type="checkbox" id="chkInSAR2023"> Tahun 2023</label>
+            <label><input type="checkbox" id="chkInSAR2024"> Tahun 2024</label>
+            <label><input type="checkbox" id="chkInSAR2025"> Tahun 2025</label>
+          </div>
+        </div>
+
+        <!-- ===== InSAR Berdasarkan Lahan ===== -->
+        <div class="collapsible">
+          <div class="collapsible-header" onclick="toggleDropdown(this)">
+            <span class="icon"><i class="fa-solid fa-angles-right"></i></span>
+            <h6>InSAR berdasarkan Penggunaan Lahan</h6>
+          </div>
+          <div class="content-collapsible">
+            <label><input type="checkbox" id="chkPelabuhan"> Pelabuhan & Bandara</label>
+            <label><input type="checkbox" id="chkKereta"> Jalur Kereta</label>
+            <label><input type="checkbox" id="chkTol"> Jalan Tol</label>
+            <label><input type="checkbox" id="chkNasional"> Jalan Nasional</label>
+            <label><input type="checkbox" id="chkIndustri"> Industri</label>
+            <label><input type="checkbox" id="chkPermukiman"> Permukiman</label>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= MAP SECTION ================= -->
+    <main id="map-container">
+      <div id="mapdiv"></div>
+    </main>
+
+    <!-- ================= RIGHT SIDEBAR ================= -->
+    <aside id="sidebar-right">
+
+      <div class="sidebar-group">
+
+        <!-- HEADER (MOVE HERE!) -->
+        <div class="header">
+          <span id="infoTitle">Informasi Titik</span>
+        </div>
+
+        <!-- BOX INFO -->
+        <div id="infoContent">
+          <p class="placeholder">Klik titik untuk melihat detail & grafik.</p>
+        </div>
+
+        <!-- BOX CHART -->
+        <div id="chartPanel" >
+          <canvas id="subsidenceChart"></canvas>
+        </div>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- ================= SCRIPT ================= -->
+  <script src="js/map-init.js"></script>
+  <script src="js/layers.js"></script>
+  <script src="js/insar-wfs.js"></script>
+  <script src="js/legend.js"></script>
+  <script src="js/popup.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/collapse-dropdown.js"></script>
+  <script src="js/layer-toggle.js"></script>
+
+  <script>
+    document.getElementById("btnLogin").addEventListener("click", () => {
+      window.location.href = "/admin/pages/login.html";
+    });
+  </script>
+
+</body>
+</html>

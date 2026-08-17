@@ -1,0 +1,258 @@
+/* ============================================================
+   ROOT DESIGN SYSTEM — FINAL BRIN NEUTRAL (HIGH READABILITY)
+============================================================ */
+:root {
+  /* ===== MAIN BACKGROUND ===== */
+  --bg-main: #E9ECF0;
+  --bg-sidebar: #D1D5DB;
+  --bg-card: #FFFFFF;
+  --bg-hover: #C9CED6;
+  --bg-table-head: #B8BFC9;
+  --bg-row-hover: #DDE2E9;
+  --bg-map-box: #D3D8DF;
+
+  /* ===== BORDERS ===== */
+  --border-color: #AEB6C2;
+  --border-card: #C2C9D3;
+  --border-light: #D0D6DE;
+
+  /* ===== TEXT COLORS (FIXED LEGIBILITY) ===== */
+  --text-main: #1A212A;       /* utama */
+  --text-soft: #2A3340;       /* sidebar link */
+  --text-muted: #4E5968;      /* teks kecil */
+  --text-blue: #244C97;       /* accent */
+  --text-subtle: #556270;     /* subtitle fix */
+  --text-map: #3E4A56;
+
+  /* ===== ACCENT ===== */
+  --brand-color: #3F72C2;
+
+  /* ===== TYPOGRAPHY ===== */
+  --font-main: "Inter", sans-serif;
+  --fs-h1: 26px;
+  --fs-card-title: 13px;
+  --fs-card-value: 22px;
+  --fs-table: 11px;
+  --fs-small: 12px;
+
+  /* ===== SPACING & RADIUS ===== */
+  --space-page-y: 24px;   /* padding atas & bawah */
+  --space-page-x: 36px;   /* padding kiri & kanan */
+  --space-card: 20px;
+  --radius-card: 14px;
+  --radius-map: 12px;
+}
+
+
+/* ============================================================
+   GLOBAL STYLE
+============================================================ */
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+.header {
+  margin: 0 0 25px 0 !important;
+  padding: 0 !important;
+}
+
+.header h1 {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.header .date {
+  margin-top: 4px !important;
+  font-size: var(--fs-small);
+  color: var(--text-muted) !important;
+}
+
+.content {
+  margin-left: 230px !important;
+  padding: var(--space-page-y) var(--space-page-x);
+  box-sizing: border-box;
+}
+
+
+/* ============================================================
+   SIDEBAR
+============================================================ */
+.sidebar {
+  width: 205px;
+  height: 100vh;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 22px 14px;
+  box-sizing: border-box;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand-color);
+  margin-bottom: 30px;
+}
+
+.sidebar-title {
+  font-size: var(--fs-small);
+  color: #424B57 !important;  /* FIXED */
+  margin: 20px 0 10px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--text-main) !important; /* FIXED */
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.15s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: var(--bg-hover);
+}
+
+
+/* ============================================================
+   HEADER & CONTENT
+============================================================ */
+.header h1 {
+  margin: 0;
+  font-size: var(--fs-h1);
+  font-weight: 600;
+}
+
+
+/* ============================================================
+   TOP STAT CARDS
+============================================================ */
+.stats {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  padding: 16px 20px;
+  height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: var(--fs-card-title);
+  color: var(--text-blue);
+}
+
+.card .value {
+  margin-top: 4px;
+  font-size: var(--fs-card-value);
+  font-weight: 700;
+}
+
+.sub {
+  font-size: var(--fs-small);
+  color: var(--text-subtle) !important; /* FIXED */
+}
+
+
+/* ============================================================
+   GRID BAWAH
+============================================================ */
+.content-grid {
+  margin-top: 35px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+}
+
+.box {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-card);
+  padding: var(--space-card);
+}
+
+.box h2 {
+  margin-top: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+
+/* ============================================================
+   TABLE
+============================================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+thead {
+  background: var(--bg-table-head);
+}
+
+th {
+  padding: 10px;
+  font-size: var(--fs-table);
+  color: #2B3440 !important;   /* FIXED readability */
+  font-weight: 600 !important;
+  text-align: center;
+}
+
+td {
+  padding: 10px;
+  font-size: var(--fs-table);
+  border-bottom: 1px solid var(--border-light);
+  text-align: center !important;
+}
+
+tbody tr:hover {
+  background: var(--bg-row-hover);
+}
+
+
+/* ============================================================
+   MAP PREVIEW
+============================================================ */
+.map-box {
+  background: var(--bg-map-box);
+  border: 1px dashed #3D4D75;
+  border-radius: var(--radius-map);
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-map);
+}
+
+
+/* ============================================================
+   STAT PANEL (MAP)
+============================================================ */
+#stats-box {
+  margin-top: 20px;
+  padding: 15px;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-card);
+  display: none;
+}
+

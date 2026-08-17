@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manajemen User — INSAR Admin</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Template dashboard (users.html ada di /admin/pages, jadi naik 1 level) -->
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <!-- Tambahan khusus user -->
+    <link rel="stylesheet" href="../css/users.css" />
+
+    <!-- Fallback penting: JS pakai class "show", tapi CSS modal default display:none -->
+    <!-- (boleh dipindah ke users.css: .modal.show { display:flex; }) -->
+    <style>
+      .modal.show {
+        display: flex;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="brand"></div>
+
+      <div class="sidebar-title">UTAMA</div>
+      <a href="/admin/pages/dashboard.html">Dashboard</a>
+      <a href="/admin/pages/map-monit.html">Peta Monitoring</a>
+      <a href="/admin/pages/analytics.html">Analitik</a>
+
+      <div class="sidebar-title">PENGATURAN</div>
+      <a class="active" href="/admin/pages/users.html">Manajemen User</a>
+
+      <a href="/admin/pages/login.html" class="logout-btn" id="btnLogout">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <div class="header">
+        <h1>Manajemen User</h1>
+        <div class="date">Dashboard / Pengaturan / User</div>
+      </div>
+
+      <!-- Cards ringkas -->
+      <div class="stats">
+        <div class="card">
+          <h3>Total User</h3>
+          <div class="value" id="sumTotal">0</div>
+          <div class="sub">Semua akun</div>
+        </div>
+        <div class="card">
+          <h3>User Aktif</h3>
+          <div class="value" id="sumActive">0</div>
+          <div class="sub">Bisa login</div>
+        </div>
+        <div class="card">
+          <h3>User Nonaktif</h3>
+          <div class="value" id="sumInactive">0</div>
+          <div class="sub">Tidak bisa login</div>
+        </div>
+      </div>
+
+      <!-- Box utama -->
+      <div class="box user-box">
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="field">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                id="qSearch"
+                type="text"
+                placeholder="Cari nama / username / email..."
+                autocomplete="off"
+              />
+            </div>
+
+            <select id="fStatus" class="select">
+              <option value="">Semua Status</option>
+              <option value="active">Aktif</option>
+              <option value="inactive">Nonaktif</option>
+            </select>
+
+            <select id="fLimit" class="select">
+              <option value="10">10 / halaman</option>
+              <option value="25">25 / halaman</option>
+              <option value="50">50 / halaman</option>
+            </select>
+          </div>
+
+          <div class="toolbar-right">
+            <button class="btn primary" id="btnAdd" type="button">
+              <i class="fa-solid fa-user-plus"></i> Tambah User
+            </button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th style="width: 56px">#</th>
+                <th>Nama</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Last Login</th>
+                <th>Dibuat</th>
+                <th style="width: 190px">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Pager -->
+        <div class="pager">
+          <div class="muted" id="pagerInfo">Menampilkan 0–0 dari 0 user</div>
+
+          <div class="pager-btns">
+            <button class="btn" id="btnPrev" type="button" title="Sebelumnya">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <span class="muted">Hal</span>
+            <span id="pagerPage" style="font-weight: 600">1</span>
+
+            <button class="btn" id="btnNext" type="button" title="Berikutnya">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Add/Edit -->
+    <div
+      class="modal"
+      id="userModal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <div class="modal-title" id="modalTitle">Tambah User</div>
+            <div class="muted" id="modalHint">
+              Buat akun baru untuk akses dashboard admin
+            </div>
+          </div>
+
+          <button class="icon-btn" id="btnCloseModal" type="button" aria-label="Tutup">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="userForm" autocomplete="off">
+          <div class="modal-body">
+            <input type="hidden" id="uId" />
+
+            <div class="grid2">
+              <div class="form-group">
+                <label for="uName">Nama</label>
+                <input id="uName" type="text" placeholder="Nama lengkap" required />
+              </div>
+
+              <div class="form-group">
+                <label for="uUsername">Username</label>
+                <input id="uUsername" type="text" placeholder="username" required />
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="form-group">
+                <label for="uEmail">Email</label>
+                <input id="uEmail" type="email" placeholder="email@domain.com" />
+              </div>
+
+              <div class="form-group">
+                <label for="uStatus">Status</label>
+                <select id="uStatus" required>
+                  <option value="active">Aktif</option>
+                  <option value="inactive">Nonaktif</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" id="passwordBlock">
+              <label for="uPassword">Password (sementara)</label>
+              <input
+                id="uPassword"
+                type="text"
+                placeholder="minimal 6 karakter (kosongkan untuk auto-generate saat tambah user)"
+              />
+              <div class="muted small">Kosongkan saat edit (tidak mengubah password).</div>
+            </div>
+          </div>
+
+          <div class="modal-foot">
+            <button type="button" class="btn" id="btnCancel">Batal</button>
+            <button type="submit" class="btn primary" id="btnSave">
+              <i class="fa-solid fa-floppy-disk"></i> Simpan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: temp password result -->
+    <div
+      class="modal"
+      id="pwModal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Password Sementara"
+    >
+      <div class="modal-card small">
+        <div class="modal-head">
+          <div class="modal-title">Password Sementara</div>
+          <button class="icon-btn" id="btnClosePw" type="button" aria-label="Tutup">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="muted">Simpan password ini dan berikan ke user:</div>
+          <div class="pw-box" id="pwValue">-</div>
+
+          <div class="modal-foot">
+            <button class="btn" id="btnCopyPw" type="button">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+            <button class="btn primary" id="btnOkPw" type="button">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="/admin/js/api.js"></script>
+    <script src="/admin/js/auth.js"></script>
+    <script src="/admin/js/users.js"></script>
+  </body>
+</html>

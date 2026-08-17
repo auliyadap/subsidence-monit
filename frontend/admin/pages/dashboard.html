@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard Utama — INSAR Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- TARO FILE CSS DI SINI -->
+    <link rel="stylesheet" href="../css/dashboard.css" />
+  </head>
+
+  <body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="brand"></div>
+      <div class="sidebar-title">UTAMA</div>
+      <a class="active" href="/admin/pages/dashboard.html">Dashboard</a>
+      <a href="/admin/pages/map-monit.html">Peta Monitoring</a>
+      <a href="/admin/pages/analytics.html">Analitik</a>
+
+      <div class="sidebar-title">PENGATURAN</div>
+      <a href="/admin/pages/users.html">Manajemen User</a>
+
+        <a href="/admin/pages/login.html" class="logout-btn">
+    <i class="fa-solid fa-right-from-bracket"></i> Logout
+  </a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <div class="header">
+        <h1>Dashboard Monitoring Penurunan Tanah Jakarta</h1>
+        <div class="date">Dashboard / Monitoring</div>
+      </div>
+
+<!-- BOX STATISTIK -->
+<div class="stats">
+  <div class="card">
+    <h3>Total Titik InSAR</h3>
+    <div class="value" id="totalInsar">...</div>
+    <div class="sub">Update otomatis</div>
+  </div>
+
+  <div class="card">
+    <h3>Laju Penurunan Tahunan</h3>
+    <div class="value" id="avgVelocity">...</div>
+    <div class="sub">Median wilayah amblas (cm/th)</div>
+  </div>
+
+  <div class="card">
+  <h3>Persentase Wilayah Amblas</h3>
+  <div class="value" id="percentSubsidence">...</div>
+  <div class="sub">Vel &lt; 0 cm/th (%)</div>
+</div>
+
+  <div class="card">
+    <h3>Akumulasi Penurunan</h3>
+    <div class="value" id="avgCumulative">...</div>
+    <div class="sub">Median 2018–2025 (cm)</div>
+  </div>
+
+  <div class="card">
+    <h3>Lokasi Terparah</h3>
+    <div class="value" id="worstLocation">...</div>
+    <div class="sub" id="worstDetail">...</div>
+  </div>
+</div>
+
+
+      <!-- STATISTIK PETA -->
+      <div id="stats-box">
+<span id="totalInsar"></span>
+<span id="avgVelocity"></span>
+<span id="avgCumulative"></span>
+<span id="worstLocation"></span>
+<span id="worstDetail"></span>
+
+      </div>
+
+      <!-- GRID BAWAH -->
+      <div class="content-grid">
+        <!-- TOP 5 KECAMATAN -->
+        <div class="box">
+          <h2><i class="fa-solid fa-trophy"></i>  5 Kecamatan dengan Penurunan Terdalam</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Kota</th>
+      <th>Kecamatan</th>
+      <th>Median Vel (cm/th)</th>
+    </tr>
+  </thead>
+  <tbody id="top5KecamatanBody"></tbody>
+</table>
+
+        </div>
+
+        <!-- TOP 5 TITIK -->
+        <div class="box">
+          <h2><i class="fa-solid fa-map-location-dot"></i> 5 Titik dengan Penurunan Terparah</h2>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>GID</th>
+      <th>Kota</th>
+      <th>Kecamatan</th>
+      <th>Vel (cm/th)</th>
+    </tr>
+  </thead>
+  <tbody id="top5TitikBody"></tbody>
+</table>
+
+        </div>
+      </div>
+    </div>
+
+<script src="../js/api.js"></script>
+<script src="../js/dashboard-stats.js"></script>
+
+  </body>
+</html>

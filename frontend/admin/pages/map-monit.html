@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Peta Monitoring — INSAR Admin</title>
+
+  <!-- FONT -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- BASE CSS -->
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/map-monit.css" />
+
+  <!-- LEAFLET -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- CHART JS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <!-- ================= SIDEBAR ================= -->
+  <div class="sidebar">
+    <div class="brand"></div>
+
+    <div class="sidebar-title">UTAMA</div>
+    <a href="/admin/pages/dashboard.html">Dashboard</a>
+    <a class="active" href="/admin/pages/map-monit.html">Peta Monitoring</a>
+    <a href="/admin/pages/analytics.html">Analitik</a>
+
+    <div class="sidebar-title">PENGATURAN</div>
+      <a href="/admin/pages/users.html">Manajemen User</a>
+
+        <a href="/admin/pages/login.html" class="logout-btn">
+    <i class="fa-solid fa-right-from-bracket"></i> Logout
+  </a>
+  </div>
+
+  <!-- ================= CONTENT ================= -->
+  <div class="content">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>Peta Monitoring Penurunan Tanah Jakarta</h1>
+      <div class="date">Dashboard / Peta Monitoring</div>
+    </div>
+
+    <!-- ================= FILTER ================= -->
+    <div class="filter-row">
+      <select id="filter-kota">
+        <option value="">Pilih Kota</option>
+      </select>
+
+      <select id="filter-kecamatan">
+        <option value="">Pilih Kecamatan</option>
+      </select>
+
+      <select id="filter-kelurahan">
+        <option value="">Pilih Kelurahan</option>
+      </select>
+
+      <select id="filter-year">
+        <option value="tahun">Pilih Tahun</option>
+<option value="all">2018–2025 (Semua)</option>
+<option value="2018">2018</option>
+<option value="2019">2019</option>
+<option value="2020">2020</option>
+<option value="2021">2021</option>
+<option value="2022">2022</option>
+<option value="2023">2023</option>
+<option value="2024">2024</option>
+<option value="2025">2025</option>
+
+      </select>
+
+      <button id="btn-filter" class="btn-apply">Terapkan</button>
+      <button id="btn-reset" class="btn-reset">Reset</button>
+    </div>
+
+    <!-- ================= LANDUSE ================= -->
+    <div class="landuse-row">
+      <span class="landuse-label">Penggunaan Lahan:</span>
+      <div class="landuse-chips">
+<button class="btn btn-landuse" data-landuse="Pelabuhan & Bandara">Pelabuhan & Bandara</button>
+<button class="btn btn-landuse" data-landuse="Jalur Kereta">Jalur Kereta</button>
+<button class="btn btn-landuse" data-landuse="Jalan Tol">Jalan Tol</button>
+<button class="btn btn-landuse" data-landuse="Jalan Nasional">Jalan Nasional</button>
+<button class="btn btn-landuse" data-landuse="Industri">Industri</button>
+<button class="btn btn-landuse" data-landuse="Permukiman">Permukiman</button>
+
+      </div>
+    </div>
+
+<div class="monitor-grid">
+
+  <!-- MAP -->
+  <div class="map-panel">
+    <div id="map"></div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <!-- STATISTIK -->
+    <div class="stats-box">
+      <h3>Statistik Area</h3>
+
+      <div class="stat-row">
+        <span>Total Titik</span>
+        <strong id="st-total">-</strong>
+      </div>
+
+      <div class="stat-row">
+        <span>Rata-rata Velocity (cm/tahun)</span>
+        <strong id="st-avgvel">-</strong>
+      </div>
+
+      <div class="stat-row">
+        <span>Velocity Terparah (cm/tahun)</span>
+        <strong id="st-worst">-</strong>
+      </div>
+
+      <div class="stat-row">
+        <span>Avg Cumulative (cm)</span>
+        <strong id="st-cumul">-</strong>
+      </div>
+    </div>
+
+    <!-- CHART (INFO PANEL, BUKAN MODAL) -->
+<div id="chartPanel" class="chart-box">
+  <canvas id="subsidenceChart"></canvas>
+</div>
+
+
+  </div>
+</div>
+
+
+    <!-- ================= TABLE ================= -->
+    <div class="table-wrapper">
+      <div class="table-header">
+        <button id="btn-export" class="btn-export">Export CSV</button>
+      </div>
+
+      <table id="insar-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Kota</th>
+            <th>Kecamatan</th>
+            <th>Kelurahan</th>
+            <th>Vel (cm/tahun)</th>
+            <th>Cumul (cm)</th>
+            <th>Klasifikasi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="pagination-controls">
+        <button id="prevPage">Prev</button>
+        <span id="pageInfo">Page 1</span>
+        <button id="nextPage">Next</button>
+
+        <select id="rowsPerPage">
+          <option value="25">25</option>
+          <option value="50" selected>50</option>
+          <option value="100">100</option>
+        </select>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= SCRIPT ================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/admin/js/map-monit.js"></script>
+
+</body>
+</html>

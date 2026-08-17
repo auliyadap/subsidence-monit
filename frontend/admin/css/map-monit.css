@@ -1,0 +1,320 @@
+/* ============================================================
+   BASE THEME & LAYOUT
+============================================================ */
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+.content {
+  margin-left: 205px;
+  padding: 28px 36px;
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+.header h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.header .date {
+  margin-top: 4px;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   FILTER ROW
+============================================================ */
+.filter-row {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-row select {
+  padding: 10px 14px;
+  min-width: 180px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+}
+
+.btn-apply {
+  padding: 10px 18px;
+  background: var(--brand-color);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-reset {
+  padding: 10px 18px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.landuse-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: center; /* Menyejajarkan teks label dan tombol */
+  gap: 12px;
+}
+
+/* ============================================================
+   LANDUSE CHIPS
+============================================================ */
+.btn-landuse {
+  padding: 8px 16px;
+  border-radius: 999px; 
+  border: 1px solid var(--border-card);
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
+}
+
+.btn-landuse:hover {
+  background: var(--bg-hover);
+  border-color: var(--brand-color);
+  color: var(--brand-color);
+}
+
+.btn-landuse.active {
+  background: var(--brand-color);
+  color: #ffffff;
+  border-color: var(--brand-color);
+  box-shadow: 0 4px 10px rgba(47, 93, 58, 0.2);
+}
+
+
+/* ============================================================
+   MAIN GRID
+============================================================ */
+.monitor-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 2.5fr 1fr; 
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* ============================================================
+   MAP PANEL
+============================================================ */
+.map-panel {
+  position: relative;        
+  width: 100%;
+  height: 520px;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--border-card);
+}
+
+/* ============================================================
+   MAP LEGEND
+============================================================ */
+.legend {
+  background: rgba(255,255,255,0.85);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  border: 1px solid var(--border-card);
+  color: var(--text-main);
+}
+
+.legend i {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  margin-right: 6px;
+  border-radius: 3px;
+}
+
+/* ============================================================
+   CHART PANEL (OVERLAY)
+============================================================ */
+.chart-box {
+  display: none;             
+  padding: 15px;
+  background: #ffffff;  
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  flex: 1;
+  height: 310px; 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+#subsidenceChart {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ============================================================
+   RIGHT PANEL
+============================================================ */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  height: 100%;
+}
+
+/* ============================================================
+   STATS BOX
+============================================================ */
+.stats-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  padding: 16px 20px;
+  border-radius: 14px;
+  flex: 0 0 5px;
+  margin: 0; 
+}
+
+/*judul box stat*/
+.stats-box h3 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-blue);
+}
+
+/*tulisan di stat box*/
+.stat-row {
+  display: flex;
+  font-size: 13px;
+  justify-content: space-between;
+  padding: 8px 0; 
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+/*angka di box stat*/
+.stat-row strong {
+  font-size: 13px;
+  color: #2c3e50;
+}
+
+.stat-row span {
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   TABLE
+============================================================ */
+.table-wrapper {
+  margin-top: 36px;
+  padding: 20px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+}
+
+.table-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+.btn-export {
+  padding: 8px 16px;
+  background: var(--brand-color);
+  border-radius: 8px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+#insar-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#insar-table thead th {
+  padding: 10px;
+  font-size: var(--fs-table);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-light);
+  text-align: left;
+}
+
+#insar-table tbody td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 13px;
+}
+
+#insar-table tbody tr:hover {
+  background: var(--bg-row-hover);
+  cursor: pointer;
+}
+
+/* ============================================================
+   PAGINATION
+============================================================ */
+.pagination-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.pagination-controls button {
+  padding: 8px 14px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pagination-controls select {
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 1200px) {
+  .monitor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel {
+    height: 450px;
+  }
+
+  #chartPanel {
+    width: 100%;
+    left: 0;
+    bottom: 0;
+    border-radius: 16px 16px 0 0;
+  }
+}

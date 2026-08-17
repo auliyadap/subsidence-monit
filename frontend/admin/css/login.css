@@ -1,0 +1,126 @@
+/* ===== FONT INTER ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ===== MUTED PREMIUM PALET ===== */
+:root {
+  --login-bg: #E2E4DE;               /* background muted */
+  --login-card: #F5F6F3;             /* card soft */
+  --login-border: #C8CEC5;
+
+  --login-text: #2D352D;
+  --login-muted: #647062;
+
+  --login-accent: #3C5141;           /* forest matte */
+  --login-accent-hover: #4D6A53;     /* hover */
+  --login-accent-pressed: #324738;   /* click state */
+}
+
+/* ===== BODY ===== */
+body {
+  background: var(--login-bg);
+  font-family: "Inter", sans-serif !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  color: var(--login-text);
+}
+
+/* ===== CARD ===== */
+.box {
+  background: var(--login-card);
+  padding: 36px 32px;
+  width: 380px;
+  border-radius: 16px;
+
+  border: 1px solid var(--login-border);
+  box-shadow:
+    0px 1px 2px rgba(0,0,0,0.04),
+    0px 4px 12px rgba(0,0,0,0.06),
+    0px 8px 20px rgba(0,0,0,0.03);
+
+  text-align: center;
+}
+
+.box h2 {
+  margin-bottom: 22px;
+  font-weight: 600;
+  color: var(--login-text);
+  font-size: 22px;
+  letter-spacing: 0.2px;
+}
+
+/* ===== INPUT ===== */
+input {
+  width: 92%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 14px;
+  margin-top: 14px;
+
+  border-radius: 10px;
+  border: 1px solid var(--login-border);
+  background: #FFFFFF;
+
+  font-size: 15px;
+  color: var(--login-text);
+
+  transition: 0.2s ease;
+
+  /* subtle depth */
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+input::placeholder {
+  color: var(--login-muted);
+}
+
+/* Fokus input: highlight lembut */
+input:focus {
+  outline: none;
+  border-color: var(--login-accent);
+  box-shadow: 0 0 0 3px rgba(60, 81, 65, 0.15);
+}
+
+/* ===== BUTTON ===== */
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(to bottom, #3C5141, #354A3A);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  /* subtle "lift" shadow */
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+/* Hover effect */
+button:hover {
+  background: linear-gradient(to bottom, #4D6A53, #445F49);
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+/* Active (klik) */
+button:active {
+  background: var(--login-accent-pressed);
+  transform: translateY(0px);
+  box-shadow: 0px 3px 6px rgba(0,0,0,0.15);
+}
+
+/* ===== ERROR TEXT ===== */
+#err {
+  margin-top: 16px;
+  color: #C0392B;
+  font-size: 14px;
+}
